@@ -1,0 +1,24 @@
+{
+  "title": "Auth0 Weather API",
+  "name": "auth0-weather-api",
+  "version": "1.0.0",
+  "author": "mustafadeel",
+  "repository": "https://github.com/mustafadeel/auth0-weather-api",
+  "keywords": ["auth0", "extension", "fastify", "weather-api"],
+  "useHashName": false,
+  "description": "A Fastify weather API protected by an Auth0 access token with read:weather.",
+  "type": "application",
+  "runtime": "node22",
+  "category": "end_user",
+  "initialUrlPath": "/",
+  "auth0": {
+    "createClient": true,
+    "scopes": "read:resource_servers create:resource_servers update:tenant_settings"
+  },
+  "secrets": {
+    "PUBLIC_BASE_URL": {
+      "description": "Optional external public API origin override, for example https://weather.example.com. Leave empty for the installed Webtask URL.",
+      "required": false
+    }
+  }
+}

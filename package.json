@@ -1,0 +1,56 @@
+{
+  "name": "auth0-weather-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Fastify weather API protected by an Auth0 access token with read:weather.",
+  "main": "index.js",
+  "type": "commonjs",
+  "keywords": [
+    "auth0",
+    "extension",
+    "fastify",
+    "weather-api"
+  ],
+  "author": "mustafadeel",
+  "repository": "https://github.com/mustafadeel/auth0-weather-api",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "rimraf dist build/bundle.js",
+    "validate": "node scripts/validate-manifest.mjs",
+    "build": "rimraf dist build/bundle.js && node scripts/validate-manifest.mjs && esbuild src/webtask.js --bundle --platform=node --format=cjs --target=node22 --external:edge --external:superagent-proxy --outfile=dist/extension.js && mkdir -p build && cp dist/extension.js build/bundle.js && node scripts/create-extension-package.mjs && zip -j -q dist/package.zip dist/extension.js dist/package.json",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/**/*.test.js",
+    "verify": "npm run validate && npm run build && npm test && node scripts/smoke.mjs"
+  },
+  "auth0-extension": {
+    "title": "Auth0 Weather API",
+    "useHashName": false,
+    "type": "application",
+    "category": "end_user",
+    "initialUrlPath": "/",
+    "auth0": {
+      "createClient": true,
+      "scopes": "read:resource_servers create:resource_servers update:tenant_settings"
+    },
+    "secrets": {
+      "PUBLIC_BASE_URL": {
+        "description": "Optional external public API origin override, for example https://weather.example.com. Leave empty for the installed Webtask URL.",
+        "required": false
+      }
+    }
+  },
+  "dependencies": {
+    "@auth0/auth0-fastify-api": "^1.3.0",
+    "auth0-extension-express-tools": "2.1.0",
+    "express": "^4.21.2",
+    "fastify": "^5.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "rimraf": "^6.0.1"
+  }
+}
